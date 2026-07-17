@@ -1,0 +1,24 @@
+#!/sbin/openrc-run
+
+command="/usr/local/x-ui/x-ui"
+command_background=true
+pidfile="/run/x-ui.pid"
+description="x-ui Service"
+procname="x-ui"
+depend() {
+    need net
+}
+start_pre(){
+    if [ -f /etc/conf.d/x-ui ]; then
+        set -a
+        # shellcheck disable=SC1091
+        . /etc/conf.d/x-ui
+        set +a
+    fi
+    cd /usr/local/x-ui
+}
+reload() {
+  ebegin "Reloading ${RC_SVCNAME}"
+  kill -USR1 $(cat $pidfile)
+  eend $?
+}
