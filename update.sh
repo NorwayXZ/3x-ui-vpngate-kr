@@ -981,7 +981,8 @@ update_x-ui() {
     else
         tag_version=$(${curl_bin} -Ls "${xui_api_url}/releases/latest" 2> /dev/null | grep '"tag_name":' | sed -E 's/.*"([^"]+)".*/\1/')
         if [[ ! -n "$tag_version" ]]; then
-            _fail "ERROR: Failed to fetch x-ui version, it may be due to GitHub API restrictions, please try it later"
+            tag_version="${XUI_FALLBACK_TAG:-dev-latest}"
+            echo -e "${yellow}No stable release found for ${xui_repo}; falling back to ${tag_version}.${plain}"
         fi
     fi
     echo -e "Got x-ui latest version: ${tag_version}, beginning the installation..."
